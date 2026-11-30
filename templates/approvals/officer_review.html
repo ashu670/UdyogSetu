@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Review {{ subapp.sub_tracking_id }} — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Review {{ subapp.sub_tracking_id }}</h1>
+    <p class="page-subtitle">{{ subapp.license_type.name }} &middot; {{ subapp.department.name }}</p>
+  </div>
+  <a href="{% url 'approvals:officer_queue' %}" class="btn btn-outline-secondary">Back to Queue</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-minimal p-4 mb-4">
+      <h2 class="h6 fw-bold mb-3">Application &amp; Enterprise Details</h2>
+      <div class="row g-2 small">
+        <div class="col-6"><span class="text-muted">CAF ID:</span> <strong>{{ subapp.caf.tracking_id }}</strong></div>
+        <div class="col-6"><span class="text-muted">SLA Due:</span> <strong>{{ subapp.sla_due_date }}</strong></div>
+        <div class="col-6"><span class="text-muted">Enterprise:</span> {{ subapp.caf.enterprise.enterprise_name }}</div>
+        <div class="col-6"><span class="text-muted">PAN:</span> <code>{{ subapp.caf.enterprise.pan_number }}</code></div>
+        <div class="col-6"><span class="text-muted">Sector:</span> {{ subapp.caf.enterprise.get_sector_display }}</div>
+        <div class="col-6"><span class="text-muted">Pollution:</span> {{ subapp.caf.enterprise.get_pollution_category_display }}</div>
+        <div class="col-12 mt-2"><span class="text-muted">Project Title:</span> {{ subapp.caf.project_title }}</div>
+        <div class="col-12"><span class="text-muted">Site Address:</span> {{ subapp.caf.site_address }}</div>
+      </div>
+      {% if subapp.applicant_reply %}
+        <div class="alert alert-info small mt-3 mb-0">
+          <strong>Applicant Clarification:</strong> {{ subapp.applicant_reply }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="card-minimal p-4">
+      <h2 class="h6 fw-bold mb-2">Attached Supporting Documents</h2>
+      <ul class="list-unstyled mb-0 small">
+        {% for d in docs %}
+          <li class="mb-1">&bull; <a href="{{ d.file.url }}" target="_blank">{{ d.title }}</a> ({{ d.get_doc_type_display }})</li>
+        {% empty %}
+          <li class="text-muted">No documents attached to this CAF.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-minimal p-4">
+      <h2 class="h6 fw-bold mb-3">Officer Decision</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% include 'includes/form_fields.html' %}
+        <button type="submit" class="btn btn-primary w-100">Save Review Decision</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

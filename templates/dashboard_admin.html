@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Portal Admin Dashboard — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Portal Administration Overview</h1>
+    <p class="page-subtitle">Monitor applications, SLA bottlenecks, schemes, and citizen grievances.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'approvals:rule_list' %}" class="btn btn-outline-secondary">Manage License Rules</a>
+    <a href="{% url 'schemes:create' %}" class="btn btn-primary">+ Add Scheme</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Registered Enterprises</div>
+      <div class="kpi-value">{{ total_enterprises }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Total CAFs</div>
+      <div class="kpi-value">{{ total_cafs }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Pending Clearances</div>
+      <div class="kpi-value">{{ pending_subapps }}</div>
+      <div class="small text-danger">{{ overdue_subapps }} past SLA</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Active Schemes</div>
+      <div class="kpi-value">{{ active_schemes }}</div>
+      <div class="small text-muted">{{ open_grievances }} open grievances</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-minimal">
+      <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-bold mb-0">Recent CAF Submissions</h2>
+        <a href="{% url 'approvals:caf_list' %}" class="small text-decoration-none">All CAFs</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-minimal">
+          <thead><tr><th>ID</th><th>Enterprise</th><th>Project</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            {% for c in recent_cafs %}
+              <tr>
+                <td class="fw-semibold">{{ c.tracking_id }}</td>
+                <td>{{ c.enterprise.enterprise_name }}</td>
+                <td>{{ c.project_title }}</td>
+                <td><span class="status-pill pill-info">{{ c.get_status_display }}</span></td>
+                <td class="text-end"><a href="{% url 'approvals:caf_detail' c.pk %}" class="btn btn-sm btn-outline-secondary">View</a></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-center text-muted py-3">No applications yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-minimal">
+      <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-bold mb-0">Open Grievances</h2>
+        <a href="{% url 'grievances:ticket_list' %}" class="small text-decoration-none">All tickets</a>
+      </div>
+      <div class="list-group list-group-flush">
+        {% for g in recent_grievances %}
+          <a href="{% url 'grievances:ticket_resolve' g.pk %}" class="list-group-item list-group-item-action py-3">
+            <div class="d-flex justify-content-between">
+              <span class="fw-semibold small">{{ g.ticket_id }} — {{ g.subject }}</span>
+              <span class="status-pill pill-warning">{{ g.get_status_display }}</span>
+            </div>
+            <div class="small text-muted">{{ g.get_category_display }} &middot; {{ g.submitted_by.username }}</div>
+          </a>
+        {% empty %}
+          <div class="p-4 text-center text-muted small">No grievance tickets raised.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

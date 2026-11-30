@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} License Rule — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ mode }} License Rule</h1></div>
+  <a href="{% url 'approvals:rule_list' %}" class="btn btn-outline-secondary">Back to Rules</a>
+</div>
+<div class="card-minimal p-4" style="max-width:760px;">
+  <form method="post">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn-primary px-4">Save Rule</button>
+  </form>
+</div>
+{% endblock %}
+

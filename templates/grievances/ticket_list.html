@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Grievance Redressal — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Grievance Redressal Desk</h1>
+    <p class="page-subtitle">Report SLA delays, document issues, or subsidy queries.</p>
+  </div>
+  {% if not user.is_superuser and user.profile.role != 'officer' %}
+    <a href="{% url 'grievances:ticket_create' %}" class="btn btn-primary">+ Raise Grievance</a>
+  {% endif %}
+</div>
+
+<div class="card-minimal">
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Subject</th>
+          <th>Category</th>
+          <th>Related CAF</th>
+          <th>Status</th>
+          <th>Resolution Note</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+          <tr>
+            <td class="fw-semibold">{{ t.ticket_id }}</td>
+            <td>
+              <div class="fw-semibold">{{ t.subject }}</div>
+              <div class="small text-muted">{{ t.description|truncatewords:14 }}</div>
+            </td>
+            <td>{{ t.get_category_display }}</td>
+            <td>{{ t.caf.tracking_id|default:"—" }}</td>
+            <td>
+              <span class="status-pill {% if t.status == 'resolved' %}pill-success{% elif t.status == 'in_progress' %}pill-info{% else %}pill-warning{% endif %}">
+                {{ t.get_status_display }}
+              </span>
+            </td>
+            <td class="small">{{ t.resolution_note|default:"—" }}</td>
+            <td class="text-end">
+              {% if user.is_superuser or user.profile.role in 'officer,admin' %}
+                <a href="{% url 'grievances:ticket_resolve' t.pk %}" class="btn btn-sm btn-primary">Resolve</a>
+              {% endif %}
+              {% if t.submitted_by == user and t.status != 'resolved' %}
+                <a href="{% url 'grievances:ticket_edit' t.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              {% endif %}
+              {% if t.submitted_by == user or user.is_superuser %}
+                <a href="{% url 'grievances:ticket_delete' t.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No grievance tickets raised yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

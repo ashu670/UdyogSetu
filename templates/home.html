@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}UdyogSetu — Unified Industrial Approvals & Compliance Portal{% endblock %}
+
+{% block content %}
+<section class="hero-obsidian p-4 p-lg-5 mb-4">
+  <div class="row align-items-center g-4 position-relative" style="z-index:1;">
+    <div class="col-lg-7">
+      <span class="badge rounded-pill mb-3 px-3 py-2" style="background:rgba(56,189,248,0.14); color:#38bdf8; border:1px solid rgba(56,189,248,0.3);">
+        Single-Window Industrial Portal
+      </span>
+      <h1 class="display-6 fw-bold text-white mb-3" style="letter-spacing:-0.03em;">
+        Industrial approvals, statutory compliance, and government support in one place.
+      </h1>
+      <p class="mb-4" style="color:#cbd5e1; max-width:36rem;">
+        UdyogSetu eliminates repetitive department forms, enforces transparent SLA tracking, automates renewal reminders, and connects MSMEs with eligible central and state schemes.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}" class="btn btn-glow-cyan px-4 py-2">Open Dashboard</a>
+          <a href="{% url 'approvals:wizard' %}" class="btn-nav-ghost px-4 py-2 text-decoration-none">License Wizard</a>
+        {% else %}
+          <a href="{% url 'accounts:register' %}" class="btn btn-glow-cyan px-4 py-2">Get Started</a>
+          <a href="{% url 'approvals:wizard' %}" class="btn-nav-ghost px-4 py-2 text-decoration-none">Check Required Licenses</a>
+          <a href="{% url 'schemes:finder' %}" class="btn-nav-ghost px-4 py-2 text-decoration-none">Explore Schemes</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="row g-3">
+        <div class="col-6">
+          <div class="hero-kpi-glass">
+            <div class="small text-uppercase fw-semibold" style="color:#94a3b8; font-size:0.74rem; letter-spacing:0.05em;">Departments</div>
+            <div class="h2 fw-bold text-white mt-1 mb-0">{{ stats.departments_count }}</div>
+            <div class="small" style="color:#38bdf8;">Unified routing</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="hero-kpi-glass">
+            <div class="small text-uppercase fw-semibold" style="color:#94a3b8; font-size:0.74rem; letter-spacing:0.05em;">Clearances</div>
+            <div class="h2 fw-bold text-white mt-1 mb-0">{{ stats.licenses_count }}</div>
+            <div class="small" style="color:#34d399;">Pre-mapped rules</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="hero-kpi-glass">
+            <div class="small text-uppercase fw-semibold" style="color:#94a3b8; font-size:0.74rem; letter-spacing:0.05em;">Govt Schemes</div>
+            <div class="h2 fw-bold text-white mt-1 mb-0">{{ stats.schemes_count }}</div>
+            <div class="small" style="color:#a78bfa;">Active subsidies</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="hero-kpi-glass">
+            <div class="small text-uppercase fw-semibold" style="color:#94a3b8; font-size:0.74rem; letter-spacing:0.05em;">Applications</div>
+            <div class="h2 fw-bold text-white mt-1 mb-0">{{ stats.applications_count }}</div>
+            <div class="small" style="color:#fbbf24;">Processed via CAF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-2">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card-minimal p-4 h-100" style="border-top:3px solid #0ea5e9;">
+        <h2 class="h6 fw-bold mb-2">1. Pre-Approval Diagnostic &amp; CAF</h2>
+        <p class="small text-muted mb-0">
+          Answer three quick questions about your sector, pollution category, and workforce to get an instant clearance checklist and submit one unified Common Application Form.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-minimal p-4 h-100" style="border-top:3px solid #4f46e5;">
+        <h2 class="h6 fw-bold mb-2">2. SLA Tracking &amp; Compliance Calendar</h2>
+        <p class="small text-muted mb-0">
+          Track department scrutiny deadlines in real time. Approved clearances automatically schedule annual and periodic compliance tasks so renewals are never missed.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-minimal p-4 h-100" style="border-top:3px solid #10b981;">
+        <h2 class="h6 fw-bold mb-2">3. Scheme Matchmaker &amp; Support</h2>
+        <p class="small text-muted mb-0">
+          Discover central and state MSME subsidies tailored to your investment slab, reuse documents from your vault, and resolve delays through SLA-tracked grievance tickets.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

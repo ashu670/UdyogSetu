@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}UdyogSetu — Industrial Approvals & Compliance Portal{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  {% with current_url=request.resolver_match.view_name %}
+  <nav class="navbar navbar-expand-xl navbar-obsidian sticky-top no-print">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-3" href="{% url 'home' %}">
+        <span class="brand-dot"></span>
+        <span>UdyogSetu</span>
+        <span class="brand-tag d-none d-sm-inline-block">Single-Window</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto gap-1">
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link {% if current_url == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+            </li>
+            {% if user.is_superuser or user.profile.role == 'admin' %}
+              <li class="nav-item"><a class="nav-link {% if 'approvals:caf' in current_url %}active{% endif %}" href="{% url 'approvals:caf_list' %}">Applications</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'approvals:officer' in current_url %}active{% endif %}" href="{% url 'approvals:officer_queue' %}">Review Queue</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'approvals:rule' in current_url %}active{% endif %}" href="{% url 'approvals:rule_list' %}">License Rules</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'schemes:' in current_url %}active{% endif %}" href="{% url 'schemes:finder' %}">Schemes</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'grievances:ticket' in current_url %}active{% endif %}" href="{% url 'grievances:ticket_list' %}">Grievances</a></li>
+            {% elif user.profile.role == 'officer' %}
+              <li class="nav-item"><a class="nav-link {% if 'approvals:officer' in current_url %}active{% endif %}" href="{% url 'approvals:officer_queue' %}">Review Queue</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'schemes:' in current_url %}active{% endif %}" href="{% url 'schemes:app_list' %}">Scheme Requests</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'grievances:ticket' in current_url %}active{% endif %}" href="{% url 'grievances:ticket_list' %}">Grievances</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link {% if 'accounts:enterprise' in current_url %}active{% endif %}" href="{% url 'accounts:enterprise_list' %}">Enterprises</a></li>
+              <li class="nav-item"><a class="nav-link {% if current_url == 'approvals:wizard' %}active{% endif %}" href="{% url 'approvals:wizard' %}">License Wizard</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'approvals:caf' in current_url %}active{% endif %}" href="{% url 'approvals:caf_list' %}">Applications</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'compliance:' in current_url %}active{% endif %}" href="{% url 'compliance:list' %}">Compliance</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'schemes:' in current_url %}active{% endif %}" href="{% url 'schemes:finder' %}">Schemes</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'grievances:doc' in current_url %}active{% endif %}" href="{% url 'grievances:doc_list' %}">Vault</a></li>
+              <li class="nav-item"><a class="nav-link {% if 'grievances:ticket' in current_url %}active{% endif %}" href="{% url 'grievances:ticket_list' %}">Grievances</a></li>
+            {% endif %}
+          {% else %}
+            <li class="nav-item"><a class="nav-link {% if current_url == 'approvals:wizard' %}active{% endif %}" href="{% url 'approvals:wizard' %}">License Wizard</a></li>
+            <li class="nav-item"><a class="nav-link {% if 'schemes:' in current_url %}active{% endif %}" href="{% url 'schemes:finder' %}">Govt Schemes</a></li>
+          {% endif %}
+        </ul>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-xl-0">
+          {% if user.is_authenticated %}
+            <a href="{% url 'accounts:profile' %}" class="nav-user-pill">
+              <span>{{ user.first_name|default:user.username }}</span>
+              <span class="nav-role-badge">
+                {% if user.is_superuser or user.profile.role == 'admin' %}Admin{% elif user.profile.role == 'officer' %}Officer{% else %}Applicant{% endif %}
+              </span>
+            </a>
+            <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
+              {% csrf_token %}
+              <button type="submit" class="btn-nav-ghost">Sign Out</button>
+            </form>
+          {% else %}
+            <a href="{% url 'accounts:login' %}" class="btn-nav-ghost text-decoration-none">Sign In</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-sm btn-glow-cyan px-3">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+  {% endwith %}
+
+  <main class="container py-4">
+    {% if messages %}
+      <div class="mb-3 no-print">
+        {% for msg in messages %}
+          <div class="alert alert-{{ msg.tags|default:'info' }} alert-dismissible fade show border-0 shadow-sm" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer-obsidian no-print">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><strong class="text-white">UdyogSetu</strong> &mdash; Streamlining Industrial Approvals, Compliance &amp; Government Support</span>
+      <span>Group 15 &middot; Django &amp; SQL Project</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

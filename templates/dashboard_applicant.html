@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Applicant Dashboard — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Enterprise Command Center</h1>
+    <p class="page-subtitle">Overview of your industrial approvals, compliance health, and support requests.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'approvals:wizard' %}" class="btn btn-outline-secondary">License Wizard</a>
+    <a href="{% url 'approvals:caf_create' %}" class="btn btn-primary">+ New Application (CAF)</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Enterprises</div>
+      <div class="kpi-value">{{ enterprises.count }}</div>
+      <a href="{% url 'accounts:enterprise_list' %}" class="small text-decoration-none">Manage profiles &rarr;</a>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">CAF Applications</div>
+      <div class="kpi-value">{{ caf_count }}</div>
+      <div class="small text-muted">{{ approved_nocs }} NOCs issued</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Compliance Score</div>
+      <div class="kpi-value">{{ compliance_score }}%</div>
+      <a href="{% url 'compliance:list' %}" class="small text-decoration-none">View calendar &rarr;</a>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Schemes &amp; Support</div>
+      <div class="kpi-value">{{ scheme_apps_count }}</div>
+      <div class="small text-muted">{{ docs_count }} vault docs &middot; {{ open_tickets }} open tickets</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-minimal">
+      <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-bold mb-0">Recent Applications (CAF)</h2>
+        <a href="{% url 'approvals:caf_list' %}" class="small text-decoration-none">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-minimal">
+          <thead>
+            <tr>
+              <th>Tracking ID</th>
+              <th>Project</th>
+              <th>Enterprise</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for caf in cafs %}
+              <tr>
+                <td class="fw-semibold">{{ caf.tracking_id }}</td>
+                <td>{{ caf.project_title }}</td>
+                <td class="text-muted">{{ caf.enterprise.enterprise_name }}</td>
+                <td>
+                  <span class="status-pill {% if caf.status == 'completed' %}pill-success{% elif caf.status == 'draft' %}pill-neutral{% else %}pill-info{% endif %}">
+                    {{ caf.get_status_display }}
+                  </span>
+                </td>
+                <td class="text-end"><a href="{% url 'approvals:caf_detail' caf.pk %}" class="btn btn-sm btn-outline-secondary">Open</a></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-center text-muted py-4">No applications submitted yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-minimal">
+      <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-bold mb-0">Upcoming / Overdue Compliances</h2>
+        <a href="{% url 'compliance:list' %}" class="small text-decoration-none">Manage</a>
+      </div>
+      <div class="list-group list-group-flush">
+        {% for task in due_tasks %}
+          <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+            <div>
+              <div class="fw-semibold small">{{ task.title }}</div>
+              <div class="text-muted" style="font-size:0.78rem;">{{ task.enterprise.enterprise_name }} &middot; Due {{ task.due_date }}</div>
+            </div>
+            <span class="status-pill {% if task.status == 'overdue' %}pill-danger{% else %}pill-warning{% endif %}">
+              {{ task.get_status_display }}
+            </span>
+          </div>
+        {% empty %}
+          <div class="p-4 text-center text-muted small">All compliance obligations are up to date.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

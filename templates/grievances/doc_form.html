@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} Document — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ mode }} Document</h1></div>
+  <a href="{% url 'grievances:doc_list' %}" class="btn btn-outline-secondary">Back to Vault</a>
+</div>
+<div class="card-minimal p-4" style="max-width:640px;">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn-primary px-4">Save Document</button>
+  </form>
+</div>
+{% endblock %}
+

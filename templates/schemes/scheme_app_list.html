@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Scheme Applications — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Subsidy &amp; Scheme Applications</h1>
+    <p class="page-subtitle">Track grant and incentive requests from submission to sanction.</p>
+  </div>
+  <a href="{% url 'schemes:apply' %}" class="btn btn-primary">+ Apply for Scheme</a>
+</div>
+
+<div class="card-minimal">
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Scheme</th>
+          <th>Enterprise</th>
+          <th>Requested (Lakhs)</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+          <tr>
+            <td class="fw-semibold">{{ app.reference_id }}</td>
+            <td>{{ app.scheme.name }}</td>
+            <td>{{ app.enterprise.enterprise_name }}</td>
+            <td>Rs. {{ app.requested_amount_lakhs }} L</td>
+            <td>
+              <span class="status-pill {% if app.status == 'sanctioned' %}pill-success{% elif app.status == 'rejected' %}pill-danger{% else %}pill-info{% endif %}">
+                {{ app.get_status_display }}
+              </span>
+            </td>
+            <td class="text-end">
+              {% if user.is_superuser or user.profile.role in 'officer,admin' %}
+                <a href="{% url 'schemes:app_review' app.pk %}" class="btn btn-sm btn-primary">Update Status</a>
+              {% endif %}
+              {% if app.applicant == user and app.status == 'applied' %}
+                <a href="{% url 'schemes:app_edit' app.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              {% endif %}
+              {% if app.applicant == user and app.status != 'sanctioned' %}
+                <a href="{% url 'schemes:app_delete' app.pk %}" class="btn btn-sm btn-outline-danger">Withdraw</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No scheme applications yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Compliance Calendar — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Compliance Calendar &amp; Renewals</h1>
+    <p class="page-subtitle">
+      Compliance Health: <strong>{{ health_score }}%</strong> ({{ completed_count }}/{{ total_count }} completed)
+    </p>
+  </div>
+  <a href="{% url 'compliance:create' %}" class="btn btn-primary">+ Add Compliance Task</a>
+</div>
+
+<div class="mb-3 d-flex flex-wrap gap-2">
+  <a href="{% url 'compliance:list' %}" class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+  <a href="?status=overdue" class="btn btn-sm {% if status_filter == 'overdue' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Overdue</a>
+  <a href="?status=due_soon" class="btn btn-sm {% if status_filter == 'due_soon' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Due Soon (30d)</a>
+  <a href="?status=upcoming" class="btn btn-sm {% if status_filter == 'upcoming' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Upcoming</a>
+  <a href="?status=completed" class="btn btn-sm {% if status_filter == 'completed' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Completed</a>
+</div>
+
+<div class="card-minimal">
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Compliance Task</th>
+          <th>Enterprise</th>
+          <th>Authority</th>
+          <th>Frequency</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ t.title }}</div>
+              {% if t.proof_file %}<a href="{{ t.proof_file.url }}" target="_blank" class="small">View Proof</a>{% endif %}
+            </td>
+            <td>{{ t.enterprise.enterprise_name }}</td>
+            <td>{{ t.authority }}</td>
+            <td>{{ t.get_frequency_display }}</td>
+            <td>{{ t.due_date }}</td>
+            <td>
+              <span class="status-pill {% if t.status == 'completed' %}pill-success{% elif t.status == 'overdue' %}pill-danger{% elif t.status == 'due_soon' %}pill-warning{% else %}pill-info{% endif %}">
+                {{ t.get_status_display }}
+              </span>
+            </td>
+            <td class="text-end">
+              {% if t.status != 'completed' %}
+                <form method="post" action="{% url 'compliance:complete' t.pk %}" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-success">Mark Done</button>
+                </form>
+              {% endif %}
+              <a href="{% url 'compliance:edit' t.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <a href="{% url 'compliance:delete' t.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No compliance tasks scheduled yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

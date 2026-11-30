@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Document Vault — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Reusable Document Vault</h1>
+    <p class="page-subtitle">Upload PDF/JPG/PNG certificates once and attach them to any CAF application.</p>
+  </div>
+  <a href="{% url 'grievances:doc_create' %}" class="btn btn-primary">+ Upload Document</a>
+</div>
+
+<div class="card-minimal">
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Document Title</th>
+          <th>Category</th>
+          <th>Enterprise</th>
+          <th>Uploaded</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for doc in documents %}
+          <tr>
+            <td class="fw-semibold"><a href="{{ doc.file.url }}" target="_blank" class="text-decoration-none">{{ doc.title }}</a></td>
+            <td><span class="status-pill pill-neutral">{{ doc.get_doc_type_display }}</span></td>
+            <td>{{ doc.enterprise.enterprise_name|default:"General" }}</td>
+            <td class="text-muted">{{ doc.created_at|date:"d M Y" }}</td>
+            <td class="text-end">
+              <a href="{{ doc.file.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">Open</a>
+              <a href="{% url 'grievances:doc_edit' doc.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <a href="{% url 'grievances:doc_delete' doc.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center text-muted py-4">No documents uploaded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} Compliance Task — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ mode }} Compliance Task</h1></div>
+  <a href="{% url 'compliance:list' %}" class="btn btn-outline-secondary">Back to Calendar</a>
+</div>
+<div class="card-minimal p-4" style="max-width:700px;">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn-primary px-4">Save Task</button>
+  </form>
+</div>
+{% endblock %}
+

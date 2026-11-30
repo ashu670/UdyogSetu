@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} Scheme Application — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ mode }} Subsidy / Scheme Application</h1></div>
+  <a href="{% url 'schemes:app_list' %}" class="btn btn-outline-secondary">My Applications</a>
+</div>
+<div class="card-minimal p-4" style="max-width:700px;">
+  <form method="post">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn-primary px-4">Submit Application</button>
+  </form>
+</div>
+{% endblock %}
+

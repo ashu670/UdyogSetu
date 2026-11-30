@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Review Scheme Application — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">Review {{ application.reference_id }}</h1></div>
+  <a href="{% url 'schemes:app_list' %}" class="btn btn-outline-secondary">Back</a>
+</div>
+<div class="card-minimal p-4" style="max-width:650px;">
+  <div class="mb-3 small">
+    <div><strong>Scheme:</strong> {{ application.scheme.name }}</div>
+    <div><strong>Enterprise:</strong> {{ application.enterprise.enterprise_name }}</div>
+    <div><strong>Requested Amount:</strong> Rs. {{ application.requested_amount_lakhs }} Lakhs</div>
+    <div class="mt-2"><strong>Justification:</strong> {{ application.project_justification }}</div>
+  </div>
+  <hr>
+  <form method="post">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn-primary">Save Decision</button>
+  </form>
+</div>
+{% endblock %}
+

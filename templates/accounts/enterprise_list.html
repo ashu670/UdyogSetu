@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Enterprise KYB Profiles — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Enterprise KYB Profiles</h1>
+    <p class="page-subtitle">Store business details once and reuse across all clearance applications.</p>
+  </div>
+  <a href="{% url 'accounts:enterprise_create' %}" class="btn btn-primary">+ Add Enterprise</a>
+</div>
+
+<div class="card-minimal">
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Enterprise Name</th>
+          <th>MSME Tier</th>
+          <th>Sector</th>
+          <th>Pollution</th>
+          <th>PAN</th>
+          <th>Location</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ent in enterprises %}
+          <tr>
+            <td class="fw-semibold"><a href="{% url 'accounts:enterprise_detail' ent.pk %}" class="text-decoration-none">{{ ent.enterprise_name }}</a></td>
+            <td>{{ ent.get_msme_category_display }}</td>
+            <td>{{ ent.get_sector_display }}</td>
+            <td><span class="status-pill pill-neutral">{{ ent.get_pollution_category_display }}</span></td>
+            <td><code>{{ ent.pan_number }}</code></td>
+            <td>{{ ent.district }}, {{ ent.state }}</td>
+            <td class="text-end">
+              <a href="{% url 'accounts:enterprise_detail' ent.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
+              <a href="{% url 'accounts:enterprise_edit' ent.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <a href="{% url 'accounts:enterprise_delete' ent.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No enterprise profiles yet. Click "+ Add Enterprise" to create one.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

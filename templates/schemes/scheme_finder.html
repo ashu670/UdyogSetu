@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Government Schemes & Subsidies — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Government Support &amp; Subsidy Finder</h1>
+    <p class="page-subtitle">Discover central and state incentives matched to your enterprise profile.</p>
+  </div>
+  <div class="d-flex gap-2">
+    {% if user.is_authenticated %}
+      <a href="{% url 'schemes:app_list' %}" class="btn btn-outline-secondary">My Scheme Applications</a>
+    {% endif %}
+    {% if user.is_superuser or user.profile.role == 'admin' %}
+      <a href="{% url 'schemes:create' %}" class="btn btn-primary">+ Add Scheme</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card-minimal p-3 mb-4">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label small mb-1">Search Keyword</label>
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="e.g., credit, subsidy, technology...">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small mb-1">Government Level</label>
+      <select name="level" class="form-select">
+        <option value="">All Levels</option>
+        <option value="central" {% if level == 'central' %}selected{% endif %}>Central Government</option>
+        <option value="state" {% if level == 'state' %}selected{% endif %}>State Government</option>
+      </select>
+    </div>
+    {% if enterprises %}
+      <div class="col-md-3">
+        <label class="form-label small mb-1">Check Eligibility For</label>
+        <select name="enterprise" class="form-select">
+          {% for ent in enterprises %}
+            <option value="{{ ent.pk }}" {% if selected_enterprise and selected_enterprise.pk == ent.pk %}selected{% endif %}>
+              {{ ent.enterprise_name }} ({{ ent.get_msme_category_display }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+  </form>
+</div>
+
+<div class="row g-3">
+  {% for row in scheme_rows %}
+    <div class="col-md-6">
+      <div class="card-minimal p-4 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <span class="status-pill pill-neutral">{{ row.scheme.get_level_display }}</span>
+            {% if row.eligible is True %}
+              <span class="status-pill pill-success">Eligible</span>
+            {% elif row.eligible is False %}
+              <span class="status-pill pill-warning">Check Criteria</span>
+            {% endif %}
+          </div>
+          <h2 class="h6 fw-bold mb-1">{{ row.scheme.name }}</h2>
+          <div class="small text-muted mb-2">{{ row.scheme.ministry }}</div>
+          <div class="small fw-semibold text-primary mb-2">{{ row.scheme.benefit_summary }}</div>
+          <p class="small text-muted mb-3">{{ row.scheme.description }}</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+          <span class="small text-muted">Max Inv: Rs. {{ row.scheme.max_investment_lakhs }} L</span>
+          <div class="d-flex gap-2">
+            {% if user.is_superuser or user.profile.role == 'admin' %}
+              <a href="{% url 'schemes:edit' row.scheme.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <a href="{% url 'schemes:delete' row.scheme.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            {% endif %}
+            <a href="{% url 'schemes:apply' %}?scheme={{ row.scheme.pk }}" class="btn btn-sm btn-primary">Apply</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12"><div class="card-minimal p-5 text-center text-muted">No matching schemes found.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ enterprise.enterprise_name }} — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ enterprise.enterprise_name }}</h1>
+    <p class="page-subtitle">{{ enterprise.get_entity_type_display }} &middot; {{ enterprise.get_msme_category_display }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'accounts:enterprise_edit' enterprise.pk %}" class="btn btn-outline-secondary">Edit</a>
+    <a href="{% url 'accounts:enterprise_delete' enterprise.pk %}" class="btn btn-outline-danger">Delete</a>
+    <a href="{% url 'approvals:caf_create' %}" class="btn btn-primary">Apply for Clearances</a>
+  </div>
+</div>
+
+<div class="card-minimal p-4">
+  <div class="row g-3">
+    <div class="col-md-4"><div class="small text-muted">PAN Number</div><div class="fw-semibold">{{ enterprise.pan_number }}</div></div>
+    <div class="col-md-4"><div class="small text-muted">GSTIN</div><div class="fw-semibold">{{ enterprise.gstin|default:"—" }}</div></div>
+    <div class="col-md-4"><div class="small text-muted">Udyam Number</div><div class="fw-semibold">{{ enterprise.udyam_number|default:"—" }}</div></div>
+    <div class="col-md-4"><div class="small text-muted">Sector</div><div>{{ enterprise.get_sector_display }}</div></div>
+    <div class="col-md-4"><div class="small text-muted">Pollution Category</div><div>{{ enterprise.get_pollution_category_display }}</div></div>
+    <div class="col-md-4"><div class="small text-muted">Investment (Lakhs)</div><div>Rs. {{ enterprise.investment_lakhs }} Lakhs</div></div>
+    <div class="col-md-4"><div class="small text-muted">Workforce</div><div>{{ enterprise.workforce_count }} employees</div></div>
+    <div class="col-md-4"><div class="small text-muted">Land Area</div><div>{{ enterprise.land_area_sqm }} sq.m</div></div>
+    <div class="col-md-4"><div class="small text-muted">Location</div><div>{{ enterprise.district }}, {{ enterprise.state }}</div></div>
+    <div class="col-12"><div class="small text-muted">Unit Address</div><div>{{ enterprise.address }}</div></div>
+  </div>
+</div>
+{% endblock %}
+

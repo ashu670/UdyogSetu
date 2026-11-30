@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Applications (CAF) — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Common Application Forms (CAF)</h1>
+    <p class="page-subtitle">Single-window applications automatically routed to respective departments.</p>
+  </div>
+  <a href="{% url 'approvals:caf_create' %}" class="btn btn-primary">+ New CAF</a>
+</div>
+
+<div class="mb-3 d-flex flex-wrap gap-2">
+  <a href="{% url 'approvals:caf_list' %}" class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+  <a href="?status=draft" class="btn btn-sm {% if status_filter == 'draft' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Draft</a>
+  <a href="?status=submitted" class="btn btn-sm {% if status_filter == 'submitted' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Submitted</a>
+  <a href="?status=in_review" class="btn btn-sm {% if status_filter == 'in_review' %}btn-primary{% else %}btn-outline-secondary{% endif %}">In Review</a>
+  <a href="?status=completed" class="btn btn-sm {% if status_filter == 'completed' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Completed</a>
+</div>
+
+<div class="card-minimal">
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Tracking ID</th>
+          <th>Project Title</th>
+          <th>Enterprise</th>
+          <th>Total Fee</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for caf in cafs %}
+          <tr>
+            <td class="fw-semibold">{{ caf.tracking_id }}</td>
+            <td>{{ caf.project_title }}</td>
+            <td>{{ caf.enterprise.enterprise_name }}</td>
+            <td>Rs. {{ caf.total_fee }}</td>
+            <td>
+              {% if caf.is_paid %}
+                <span class="status-pill pill-success">Paid</span>
+              {% else %}
+                <span class="status-pill pill-warning">Unpaid</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="status-pill {% if caf.status == 'completed' %}pill-success{% elif caf.status == 'draft' %}pill-neutral{% else %}pill-info{% endif %}">
+                {{ caf.get_status_display }}
+              </span>
+            </td>
+            <td class="text-end">
+              <a href="{% url 'approvals:caf_detail' caf.pk %}" class="btn btn-sm btn-outline-secondary">Track</a>
+              {% if caf.applicant == user and caf.status in 'draft,submitted' %}
+                <a href="{% url 'approvals:caf_edit' caf.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              {% endif %}
+              {% if caf.applicant == user and not caf.is_paid %}
+                <a href="{% url 'approvals:caf_delete' caf.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No applications found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

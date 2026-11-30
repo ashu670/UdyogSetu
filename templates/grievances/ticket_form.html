@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} Grievance Ticket — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">{{ mode }} Grievance Ticket</h1></div>
+  <a href="{% url 'grievances:ticket_list' %}" class="btn btn-outline-secondary">Back to Tickets</a>
+</div>
+<div class="card-minimal p-4" style="max-width:660px;">
+  <form method="post">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn-primary px-4">Submit Ticket</button>
+  </form>
+</div>
+{% endblock %}
+

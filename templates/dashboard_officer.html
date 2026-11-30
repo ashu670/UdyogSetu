@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Officer Dashboard — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Department Nodal Officer Workbench</h1>
+    <p class="page-subtitle">Department: <strong>{{ department.name }} ({{ department.code }})</strong></p>
+  </div>
+  <a href="{% url 'approvals:officer_queue' %}" class="btn btn-primary">Open Full Review Queue</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Pending Review</div>
+      <div class="kpi-value">{{ pending_count }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Query Raised</div>
+      <div class="kpi-value">{{ query_count }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Approved NOCs</div>
+      <div class="kpi-value">{{ approved_count }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="kpi-card">
+      <div class="kpi-label">SLA Overdue</div>
+      <div class="kpi-value text-danger">{{ overdue_count }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card-minimal">
+  <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+    <h2 class="h6 fw-bold mb-0">Recent Routed Applications</h2>
+    <span class="small text-muted">{{ open_grievances }} open grievances system-wide</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Sub-App ID</th>
+          <th>Enterprise</th>
+          <th>Clearance Requested</th>
+          <th>SLA Due</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in recent_subapps %}
+          <tr>
+            <td class="fw-semibold">{{ s.sub_tracking_id }}</td>
+            <td>{{ s.caf.enterprise.enterprise_name }}</td>
+            <td>{{ s.license_type.name }}</td>
+            <td>
+              {{ s.sla_due_date }}
+              {% if s.is_sla_overdue %}<span class="status-pill pill-danger ms-1">Overdue</span>{% endif %}
+            </td>
+            <td>
+              <span class="status-pill {% if s.status == 'approved' %}pill-success{% elif s.status == 'rejected' %}pill-danger{% elif s.status == 'query_raised' %}pill-warning{% else %}pill-info{% endif %}">
+                {{ s.get_status_display }}
+              </span>
+            </td>
+            <td class="text-end"><a href="{% url 'approvals:officer_review' s.pk %}" class="btn btn-sm btn-outline-secondary">Review</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No applications routed to your department yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

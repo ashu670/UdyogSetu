@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ mode }} CAF — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ mode }} Common Application Form (CAF)</h1>
+    <p class="page-subtitle">Submit once to route clearances across multiple departments simultaneously.</p>
+  </div>
+  <a href="{% url 'approvals:caf_list' %}" class="btn btn-outline-secondary">Back to Applications</a>
+</div>
+
+<div class="card-minimal p-4">
+  <form method="post">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <div class="d-flex flex-wrap gap-2 pt-2">
+      <button type="submit" name="action" value="submit" class="btn btn-primary px-4">Submit &amp; Route to Departments</button>
+      <button type="submit" name="action" value="draft" class="btn btn-outline-secondary px-4">Save as Draft</button>
+      <a href="{% url 'approvals:caf_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}License Rules — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Statutory License Rules</h1>
+    <p class="page-subtitle">Configure clearance applicability, SLA days, and fees without code edits.</p>
+  </div>
+  <a href="{% url 'approvals:rule_create' %}" class="btn btn-primary">+ Add License Rule</a>
+</div>
+
+<div class="card-minimal">
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>License / NOC Name</th>
+          <th>Department</th>
+          <th>SLA</th>
+          <th>Fee</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rules %}
+          <tr>
+            <td><code>{{ r.code }}</code></td>
+            <td class="fw-semibold">{{ r.name }}</td>
+            <td>{{ r.department.code }}</td>
+            <td>{{ r.sla_days }} days</td>
+            <td>Rs. {{ r.statutory_fee }}</td>
+            <td class="text-end">
+              <a href="{% url 'approvals:rule_edit' r.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              <a href="{% url 'approvals:rule_delete' r.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No rules configured yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

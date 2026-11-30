@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}{{ caf.tracking_id }} — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ caf.tracking_id }} — {{ caf.project_title }}</h1>
+    <p class="page-subtitle">{{ caf.enterprise.enterprise_name }} &middot; Created {{ caf.created_at|date:"d M Y" }}</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    {% if caf.applicant == user and not caf.is_paid and caf.total_fee > 0 %}
+      <a href="{% url 'grievances:caf_pay' caf.pk %}" class="btn btn-primary">Pay Fee (Rs. {{ caf.total_fee }})</a>
+    {% elif caf.is_paid and caf.receipt %}
+      <a href="{% url 'grievances:receipt_detail' caf.receipt.pk %}" class="btn btn-outline-secondary">View Fee Receipt</a>
+    {% endif %}
+    {% if caf.applicant == user and caf.status in 'draft,submitted' %}
+      <a href="{% url 'approvals:caf_edit' caf.pk %}" class="btn btn-outline-secondary">Edit CAF</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">CAF Status</div><div class="mt-2"><span class="status-pill pill-info">{{ caf.get_status_display }}</span></div></div></div>
+  <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Total Statutory Fee</div><div class="kpi-value" style="font-size:1.35rem;">Rs. {{ caf.total_fee }}</div></div></div>
+  <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Investment</div><div class="kpi-value" style="font-size:1.35rem;">Rs. {{ caf.project_investment_lakhs }} L</div></div></div>
+  <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Attached Vault Docs</div><div class="kpi-value" style="font-size:1.35rem;">{{ docs.count }}</div></div></div>
+</div>
+
+<div class="card-minimal mb-4">
+  <div class="p-3 border-bottom"><h2 class="h6 fw-bold mb-0">Department-Wise Clearance Status &amp; SLA</h2></div>
+  <div class="table-responsive">
+    <table class="table table-minimal">
+      <thead>
+        <tr>
+          <th>Sub-App ID</th>
+          <th>Department</th>
+          <th>License / NOC</th>
+          <th>SLA Due Date</th>
+          <th>Status</th>
+          <th>Remarks / Query</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in subapps %}
+          <tr>
+            <td class="fw-semibold">{{ s.sub_tracking_id }}</td>
+            <td>{{ s.department.name }}</td>
+            <td>{{ s.license_type.name }}</td>
+            <td>
+              {{ s.sla_due_date }}
+              {% if s.is_sla_overdue %}<span class="status-pill pill-danger ms-1">Overdue</span>{% endif %}
+            </td>
+            <td>
+              <span class="status-pill {% if s.status == 'approved' %}pill-success{% elif s.status == 'rejected' %}pill-danger{% elif s.status == 'query_raised' %}pill-warning{% else %}pill-info{% endif %}">
+                {{ s.get_status_display }}
+              </span>
+            </td>
+            <td class="small">
+              {% if s.officer_remarks %}<div><strong>Officer:</strong> {{ s.officer_remarks }}</div>{% endif %}
+              {% if s.applicant_reply %}<div class="text-muted"><strong>Reply:</strong> {{ s.applicant_reply }}</div>{% endif %}
+              {% if not s.officer_remarks and not s.applicant_reply %}—{% endif %}
+            </td>
+            <td class="text-end">
+              {% if s.status == 'query_raised' and caf.applicant == user %}
+                <a href="{% url 'approvals:subapp_reply' s.pk %}" class="btn btn-sm btn-warning">Reply</a>
+              {% elif s.status == 'approved' %}
+                <a href="{% url 'approvals:noc_certificate' s.pk %}" class="btn btn-sm btn-outline-secondary">NOC Certificate</a>
+              {% else %}
+                <span class="text-muted small">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-muted py-4">Draft CAF has not been routed to departments yet. Edit and submit to route.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if docs %}
+<div class="card-minimal p-3">
+  <h2 class="h6 fw-bold mb-2">Attached Supporting Documents</h2>
+  <ul class="list-unstyled mb-0 small">
+    {% for d in docs %}
+      <li class="mb-1">&bull; <a href="{{ d.file.url }}" target="_blank">{{ d.title }}</a> ({{ d.get_doc_type_display }})</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}
+

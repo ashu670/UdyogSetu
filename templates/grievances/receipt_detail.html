@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Fee Receipt {{ receipt.receipt_number }} — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="mb-3 d-flex justify-content-between no-print">
+  <a href="{% url 'approvals:caf_detail' receipt.caf.pk %}" class="btn btn-outline-secondary">&larr; Back to CAF</a>
+  <button onclick="window.print()" class="btn btn-primary">Print / Save Receipt</button>
+</div>
+
+<div class="card-minimal p-5" style="max-width:720px;margin:auto;">
+  <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-4">
+    <div>
+      <h1 class="h4 fw-bold mb-1">UdyogSetu Fee Receipt</h1>
+      <div class="small text-muted">Consolidated Single-Window Payment</div>
+    </div>
+    <span class="status-pill pill-success">PAID</span>
+  </div>
+  <div class="row g-3 small mb-4">
+    <div class="col-6"><div class="text-muted">Receipt Number</div><div class="fw-bold">{{ receipt.receipt_number }}</div></div>
+    <div class="col-6 text-end"><div class="text-muted">Payment Date</div><div class="fw-bold">{{ receipt.paid_at|date:"d M Y, H:i" }}</div></div>
+    <div class="col-6"><div class="text-muted">CAF Tracking ID</div><div>{{ receipt.caf.tracking_id }}</div></div>
+    <div class="col-6 text-end"><div class="text-muted">Payment Mode</div><div>{{ receipt.get_payment_mode_display }}</div></div>
+    <div class="col-12"><div class="text-muted">Enterprise</div><div class="fw-semibold">{{ receipt.caf.enterprise.enterprise_name }}</div></div>
+  </div>
+  <div class="p-3 bg-light rounded d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Total Statutory Amount Paid</span>
+    <span class="h5 fw-bold mb-0">Rs. {{ receipt.amount }}</span>
+  </div>
+</div>
+{% endblock %}
+

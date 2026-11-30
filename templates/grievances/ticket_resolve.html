@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Resolve {{ ticket.ticket_id }} — UdyogSetu{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1 class="page-title">Resolve {{ ticket.ticket_id }}</h1></div>
+  <a href="{% url 'grievances:ticket_list' %}" class="btn btn-outline-secondary">Back</a>
+</div>
+<div class="card-minimal p-4" style="max-width:650px;">
+  <div class="mb-3 small">
+    <div><strong>Subject:</strong> {{ ticket.subject }}</div>
+    <div><strong>Submitted By:</strong> {{ ticket.submitted_by.username }}</div>
+    <div class="mt-2"><strong>Description:</strong> {{ ticket.description }}</div>
+  </div>
+  <hr>
+  <form method="post">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn btn-primary">Save Resolution</button>
+  </form>
+</div>
+{% endblock %}
+
