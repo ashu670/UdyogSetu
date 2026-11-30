@@ -1,20 +1,17 @@
 # UdyogSetu — Industrial Approvals, Compliance & Government Support Portal
 
-**Group 15 · Continuous Assessment 3 (Autumn 2026)**  
 **Project Theme:** *Efficiency in streamlining industrial approvals, compliance processes, and access to government support services*
 
 UdyogSetu is a full-stack **Django + SQL** single-window web platform that eliminates repetitive department form submissions, enforces transparent SLA tracking, automates post-approval compliance reminders, and matches MSMEs with eligible central and state government support schemes.
 
 ---
 
-## Team Members (Group 15)
+## Contributors
 
-| Name | Roll / Section Code | Registration Number |
-| :--- | :--- | :--- |
-| **Abhay Lal** | `RK3M2323B51` | `12315089` |
-| **Chandan Mukati** | `RK3M2323B52` | `12315694` |
-| **Lovenish Thakur** | `RK3M2323B54` | `12316767` |
-| **Ayush Verma** | `RK3M2323B55` | `12316940` |
+- Abhay Lal
+- Chandan Mukati
+- Lovenish Thakur
+- Ayush Verma
 
 ---
 
