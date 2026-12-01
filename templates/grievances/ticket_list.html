@@ -43,15 +43,17 @@
             </td>
             <td class="small">{{ t.resolution_note|default:"—" }}</td>
             <td class="text-end">
-              {% if user.is_superuser or user.profile.role in 'officer,admin' %}
-                <a href="{% url 'grievances:ticket_resolve' t.pk %}" class="btn btn-sm btn-primary">Resolve</a>
-              {% endif %}
-              {% if t.submitted_by == user and t.status != 'resolved' %}
-                <a href="{% url 'grievances:ticket_edit' t.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              {% endif %}
-              {% if t.submitted_by == user or user.is_superuser %}
-                <a href="{% url 'grievances:ticket_delete' t.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
-              {% endif %}
+              <div class="table-actions">
+                {% if user.is_superuser or user.profile.role in 'officer,admin' %}
+                  <a href="{% url 'grievances:ticket_resolve' t.pk %}" class="btn-act btn-act-dark">Resolve</a>
+                {% endif %}
+                {% if t.submitted_by == user and t.status != 'resolved' %}
+                  <a href="{% url 'grievances:ticket_edit' t.pk %}" class="btn-act btn-act-ghost">Edit</a>
+                {% endif %}
+                {% if t.submitted_by == user or user.is_superuser %}
+                  <a href="{% url 'grievances:ticket_delete' t.pk %}" class="btn-act btn-act-danger">Delete</a>
+                {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}

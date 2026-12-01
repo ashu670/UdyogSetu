@@ -28,11 +28,13 @@
             <td class="fw-semibold"><a href="{{ doc.file.url }}" target="_blank" class="text-decoration-none">{{ doc.title }}</a></td>
             <td><span class="status-pill pill-neutral">{{ doc.get_doc_type_display }}</span></td>
             <td>{{ doc.enterprise.enterprise_name|default:"General" }}</td>
-            <td class="text-muted">{{ doc.created_at|date:"d M Y" }}</td>
+            <td class="text-muted text-nowrap">{{ doc.created_at|date:"d M Y" }}</td>
             <td class="text-end">
-              <a href="{{ doc.file.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">Open</a>
-              <a href="{% url 'grievances:doc_edit' doc.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              <a href="{% url 'grievances:doc_delete' doc.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              <div class="table-actions">
+                <a href="{{ doc.file.url }}" target="_blank" class="btn-act btn-act-dark">Open</a>
+                <a href="{% url 'grievances:doc_edit' doc.pk %}" class="btn-act btn-act-ghost">Edit</a>
+                <a href="{% url 'grievances:doc_delete' doc.pk %}" class="btn-act btn-act-danger">Delete</a>
+              </div>
             </td>
           </tr>
         {% empty %}

@@ -12,12 +12,14 @@
   <a href="{% url 'compliance:create' %}" class="btn btn-primary">+ Add Compliance Task</a>
 </div>
 
-<div class="mb-3 d-flex flex-wrap gap-2">
-  <a href="{% url 'compliance:list' %}" class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
-  <a href="?status=overdue" class="btn btn-sm {% if status_filter == 'overdue' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Overdue</a>
-  <a href="?status=due_soon" class="btn btn-sm {% if status_filter == 'due_soon' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Due Soon (30d)</a>
-  <a href="?status=upcoming" class="btn btn-sm {% if status_filter == 'upcoming' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Upcoming</a>
-  <a href="?status=completed" class="btn btn-sm {% if status_filter == 'completed' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Completed</a>
+<div class="mb-3">
+  <div class="filter-bar">
+    <a href="{% url 'compliance:list' %}" class="filter-tab {% if not status_filter %}active{% endif %}">All</a>
+    <a href="?status=overdue" class="filter-tab {% if status_filter == 'overdue' %}active{% endif %}">Overdue</a>
+    <a href="?status=due_soon" class="filter-tab {% if status_filter == 'due_soon' %}active{% endif %}">Due Soon (30d)</a>
+    <a href="?status=upcoming" class="filter-tab {% if status_filter == 'upcoming' %}active{% endif %}">Upcoming</a>
+    <a href="?status=completed" class="filter-tab {% if status_filter == 'completed' %}active{% endif %}">Completed</a>
+  </div>
 </div>
 
 <div class="card-minimal">
@@ -41,24 +43,26 @@
               <div class="fw-semibold">{{ t.title }}</div>
               {% if t.proof_file %}<a href="{{ t.proof_file.url }}" target="_blank" class="small">View Proof</a>{% endif %}
             </td>
-            <td>{{ t.enterprise.enterprise_name }}</td>
-            <td>{{ t.authority }}</td>
+            <td class="text-muted">{{ t.enterprise.enterprise_name }}</td>
+            <td class="text-muted">{{ t.authority }}</td>
             <td>{{ t.get_frequency_display }}</td>
-            <td>{{ t.due_date }}</td>
+            <td class="text-nowrap">{{ t.due_date|date:"d M Y" }}</td>
             <td>
               <span class="status-pill {% if t.status == 'completed' %}pill-success{% elif t.status == 'overdue' %}pill-danger{% elif t.status == 'due_soon' %}pill-warning{% else %}pill-info{% endif %}">
                 {{ t.get_status_display }}
               </span>
             </td>
             <td class="text-end">
-              {% if t.status != 'completed' %}
-                <form method="post" action="{% url 'compliance:complete' t.pk %}" class="d-inline">
-                  {% csrf_token %}
-                  <button type="submit" class="btn btn-sm btn-outline-success">Mark Done</button>
-                </form>
-              {% endif %}
-              <a href="{% url 'compliance:edit' t.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              <a href="{% url 'compliance:delete' t.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              <div class="table-actions">
+                {% if t.status != 'completed' %}
+                  <form method="post" action="{% url 'compliance:complete' t.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-act btn-act-dark">Mark Done</button>
+                  </form>
+                {% endif %}
+                <a href="{% url 'compliance:edit' t.pk %}" class="btn-act btn-act-ghost">Edit</a>
+                <a href="{% url 'compliance:delete' t.pk %}" class="btn-act btn-act-danger">Delete</a>
+              </div>
             </td>
           </tr>
         {% empty %}

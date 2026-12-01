@@ -11,13 +11,15 @@
   </div>
 </div>
 
-<div class="mb-3 d-flex flex-wrap gap-2">
-  <a href="{% url 'approvals:officer_queue' %}" class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
-  <a href="?status=submitted" class="btn btn-sm {% if status_filter == 'submitted' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Submitted</a>
-  <a href="?status=under_review" class="btn btn-sm {% if status_filter == 'under_review' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Under Review</a>
-  <a href="?status=query_raised" class="btn btn-sm {% if status_filter == 'query_raised' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Query Raised</a>
-  <a href="?status=approved" class="btn btn-sm {% if status_filter == 'approved' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Approved</a>
-  <a href="?status=rejected" class="btn btn-sm {% if status_filter == 'rejected' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Rejected</a>
+<div class="mb-3">
+  <div class="filter-bar">
+    <a href="{% url 'approvals:officer_queue' %}" class="filter-tab {% if not status_filter %}active{% endif %}">All</a>
+    <a href="?status=submitted" class="filter-tab {% if status_filter == 'submitted' %}active{% endif %}">Submitted</a>
+    <a href="?status=under_review" class="filter-tab {% if status_filter == 'under_review' %}active{% endif %}">Under Review</a>
+    <a href="?status=query_raised" class="filter-tab {% if status_filter == 'query_raised' %}active{% endif %}">Query Raised</a>
+    <a href="?status=approved" class="filter-tab {% if status_filter == 'approved' %}active{% endif %}">Approved</a>
+    <a href="?status=rejected" class="filter-tab {% if status_filter == 'rejected' %}active{% endif %}">Rejected</a>
+  </div>
 </div>
 
 <div class="card-minimal">
@@ -41,8 +43,8 @@
             <td>{{ s.caf.tracking_id }}</td>
             <td>{{ s.caf.enterprise.enterprise_name }}</td>
             <td>{{ s.license_type.name }}</td>
-            <td>
-              {{ s.sla_due_date }}
+            <td class="text-nowrap">
+              {{ s.sla_due_date|date:"d M Y" }}
               {% if s.is_sla_overdue %}<span class="status-pill pill-danger ms-1">Overdue</span>{% endif %}
             </td>
             <td>
@@ -50,7 +52,7 @@
                 {{ s.get_status_display }}
               </span>
             </td>
-            <td class="text-end"><a href="{% url 'approvals:officer_review' s.pk %}" class="btn btn-sm btn-primary">Review</a></td>
+            <td class="text-end"><a href="{% url 'approvals:officer_review' s.pk %}" class="btn-act btn-act-dark">Review</a></td>
           </tr>
         {% empty %}
           <tr><td colspan="7" class="text-center text-muted py-4">No applications in this queue.</td></tr>

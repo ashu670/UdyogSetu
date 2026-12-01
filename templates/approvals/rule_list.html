@@ -32,8 +32,10 @@
             <td>{{ r.sla_days }} days</td>
             <td>Rs. {{ r.statutory_fee }}</td>
             <td class="text-end">
-              <a href="{% url 'approvals:rule_edit' r.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              <a href="{% url 'approvals:rule_delete' r.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              <div class="table-actions">
+                <a href="{% url 'approvals:rule_edit' r.pk %}" class="btn-act btn-act-ghost">Edit</a>
+                <a href="{% url 'approvals:rule_delete' r.pk %}" class="btn-act btn-act-danger">Delete</a>
+              </div>
             </td>
           </tr>
         {% empty %}

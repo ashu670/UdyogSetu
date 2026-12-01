@@ -47,8 +47,8 @@
             <td class="fw-semibold">{{ s.sub_tracking_id }}</td>
             <td>{{ s.department.name }}</td>
             <td>{{ s.license_type.name }}</td>
-            <td>
-              {{ s.sla_due_date }}
+            <td class="text-nowrap">
+              {{ s.sla_due_date|date:"d M Y" }}
               {% if s.is_sla_overdue %}<span class="status-pill pill-danger ms-1">Overdue</span>{% endif %}
             </td>
             <td>
@@ -62,13 +62,15 @@
               {% if not s.officer_remarks and not s.applicant_reply %}—{% endif %}
             </td>
             <td class="text-end">
-              {% if s.status == 'query_raised' and caf.applicant == user %}
-                <a href="{% url 'approvals:subapp_reply' s.pk %}" class="btn btn-sm btn-warning">Reply</a>
-              {% elif s.status == 'approved' %}
-                <a href="{% url 'approvals:noc_certificate' s.pk %}" class="btn btn-sm btn-outline-secondary">NOC Certificate</a>
-              {% else %}
-                <span class="text-muted small">—</span>
-              {% endif %}
+              <div class="table-actions">
+                {% if s.status == 'query_raised' and caf.applicant == user %}
+                  <a href="{% url 'approvals:subapp_reply' s.pk %}" class="btn-act btn-act-dark">Reply</a>
+                {% elif s.status == 'approved' %}
+                  <a href="{% url 'approvals:noc_certificate' s.pk %}" class="btn-act btn-act-dark">NOC Certificate</a>
+                {% else %}
+                  <span class="text-muted small">—</span>
+                {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}

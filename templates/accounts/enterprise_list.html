@@ -34,9 +34,11 @@
             <td><code>{{ ent.pan_number }}</code></td>
             <td>{{ ent.district }}, {{ ent.state }}</td>
             <td class="text-end">
-              <a href="{% url 'accounts:enterprise_detail' ent.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
-              <a href="{% url 'accounts:enterprise_edit' ent.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              <a href="{% url 'accounts:enterprise_delete' ent.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              <div class="table-actions">
+                <a href="{% url 'accounts:enterprise_detail' ent.pk %}" class="btn-act btn-act-dark">View</a>
+                <a href="{% url 'accounts:enterprise_edit' ent.pk %}" class="btn-act btn-act-ghost">Edit</a>
+                <a href="{% url 'accounts:enterprise_delete' ent.pk %}" class="btn-act btn-act-danger">Delete</a>
+              </div>
             </td>
           </tr>
         {% empty %}

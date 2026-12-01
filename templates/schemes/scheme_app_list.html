@@ -36,15 +36,17 @@
               </span>
             </td>
             <td class="text-end">
-              {% if user.is_superuser or user.profile.role in 'officer,admin' %}
-                <a href="{% url 'schemes:app_review' app.pk %}" class="btn btn-sm btn-primary">Update Status</a>
-              {% endif %}
-              {% if app.applicant == user and app.status == 'applied' %}
-                <a href="{% url 'schemes:app_edit' app.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              {% endif %}
-              {% if app.applicant == user and app.status != 'sanctioned' %}
-                <a href="{% url 'schemes:app_delete' app.pk %}" class="btn btn-sm btn-outline-danger">Withdraw</a>
-              {% endif %}
+              <div class="table-actions">
+                {% if user.is_superuser or user.profile.role in 'officer,admin' %}
+                  <a href="{% url 'schemes:app_review' app.pk %}" class="btn-act btn-act-dark">Update Status</a>
+                {% endif %}
+                {% if app.applicant == user and app.status == 'applied' %}
+                  <a href="{% url 'schemes:app_edit' app.pk %}" class="btn-act btn-act-ghost">Edit</a>
+                {% endif %}
+                {% if app.applicant == user and app.status != 'sanctioned' %}
+                  <a href="{% url 'schemes:app_delete' app.pk %}" class="btn-act btn-act-danger">Withdraw</a>
+                {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}

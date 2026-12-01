@@ -69,12 +69,12 @@
         </div>
         <div class="d-flex justify-content-between align-items-center pt-2 border-top">
           <span class="small text-muted">Max Inv: Rs. {{ row.scheme.max_investment_lakhs }} L</span>
-          <div class="d-flex gap-2">
+          <div class="table-actions">
             {% if user.is_superuser or user.profile.role == 'admin' %}
-              <a href="{% url 'schemes:edit' row.scheme.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              <a href="{% url 'schemes:delete' row.scheme.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+              <a href="{% url 'schemes:edit' row.scheme.pk %}" class="btn-act btn-act-ghost">Edit</a>
+              <a href="{% url 'schemes:delete' row.scheme.pk %}" class="btn-act btn-act-danger">Delete</a>
             {% endif %}
-            <a href="{% url 'schemes:apply' %}?scheme={{ row.scheme.pk }}" class="btn btn-sm btn-primary">Apply</a>
+            <a href="{% url 'schemes:apply' %}?scheme={{ row.scheme.pk }}" class="btn-act btn-act-dark">Apply</a>
           </div>
         </div>
       </div>

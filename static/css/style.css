@@ -202,6 +202,7 @@ main {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 0.9rem;
+  overflow: hidden;
   box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.07);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -244,19 +245,20 @@ main {
 
 /* Buttons with Crisp Contrast & Soft Glow */
 .btn-primary {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  background: linear-gradient(135deg, #090d16 0%, #1e293b 55%, #1e3a8a 100%);
   border: 1px solid rgba(56, 189, 248, 0.35);
   color: #ffffff;
   font-weight: 500;
   border-radius: 0.55rem;
-  box-shadow: 0 4px 14px -4px rgba(30, 58, 138, 0.45);
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.45), 0 0 16px rgba(14, 165, 233, 0.12);
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
 .btn-primary:hover, .btn-primary:focus {
-  background: linear-gradient(135deg, #090d16 0%, #2563eb 100%);
-  border-color: rgba(56, 189, 248, 0.6);
-  box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.5);
+  background: linear-gradient(135deg, #090d16 0%, #1d4ed8 100%);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+  box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.5), 0 0 22px rgba(56, 189, 248, 0.22);
   transform: translateY(-1px);
 }
 
@@ -289,42 +291,158 @@ main {
   border-color: #94a3b8;
 }
 
+/* Segmented Filter Pills Bar */
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.7rem;
+  padding: 0.3rem;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.85rem;
+  border-radius: 0.48rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.filter-tab:hover {
+  color: #090d16;
+  background: #f1f5f9;
+}
+
+.filter-tab.active {
+  background: linear-gradient(135deg, #090d16 0%, #1e293b 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25), 0 0 12px rgba(56, 189, 248, 0.18);
+}
+
 /* Tables */
 .table-minimal {
   margin-bottom: 0;
+  width: 100%;
 }
 
 .table-minimal thead th {
-  background-color: #0f172a;
-  color: #e2e8f0;
-  font-size: 0.74rem;
+  background-color: #090d16;
+  color: #cbd5e1;
+  font-size: 0.73rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   border-bottom: none;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1rem;
   white-space: nowrap;
 }
 
-.table-minimal thead th:first-child { border-top-left-radius: 0.5rem; }
-.table-minimal thead th:last-child { border-top-right-radius: 0.5rem; }
-
 .table-minimal tbody td {
-  padding: 0.88rem 1rem;
+  padding: 0.95rem 1rem;
   vertical-align: middle;
   border-bottom: 1px solid #f1f5f9;
-  font-size: 0.91rem;
+  font-size: 0.9rem;
+}
+
+.table-minimal tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .table-minimal tbody tr:hover td {
   background-color: #f8fafc;
 }
 
+.table-minimal td.text-end,
+.table-minimal th.text-end {
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Cohesive Table Action Buttons (Black/White + Subtle Glow) */
+.table-actions {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.table-actions form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.btn-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 0.45rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-act-dark {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #1e293b;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+.btn-act-dark:hover {
+  background: #1e3a8a;
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+.btn-act-ghost {
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.btn-act-ghost:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.btn-act-danger {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.btn-act-danger:hover {
+  background: #be123c;
+  color: #ffffff;
+  border-color: #be123c;
+  box-shadow: 0 0 12px rgba(225, 29, 72, 0.3);
+}
+
 /* Glowing Status Pills */
 .status-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.24rem 0.65rem;
+  padding: 0.24rem 0.68rem;
   border-radius: 9999px;
   font-size: 0.74rem;
   font-weight: 600;

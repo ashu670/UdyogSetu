@@ -10,12 +10,14 @@
   <a href="{% url 'approvals:caf_create' %}" class="btn btn-primary">+ New CAF</a>
 </div>
 
-<div class="mb-3 d-flex flex-wrap gap-2">
-  <a href="{% url 'approvals:caf_list' %}" class="btn btn-sm {% if not status_filter %}btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
-  <a href="?status=draft" class="btn btn-sm {% if status_filter == 'draft' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Draft</a>
-  <a href="?status=submitted" class="btn btn-sm {% if status_filter == 'submitted' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Submitted</a>
-  <a href="?status=in_review" class="btn btn-sm {% if status_filter == 'in_review' %}btn-primary{% else %}btn-outline-secondary{% endif %}">In Review</a>
-  <a href="?status=completed" class="btn btn-sm {% if status_filter == 'completed' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Completed</a>
+<div class="mb-3">
+  <div class="filter-bar">
+    <a href="{% url 'approvals:caf_list' %}" class="filter-tab {% if not status_filter %}active{% endif %}">All</a>
+    <a href="?status=draft" class="filter-tab {% if status_filter == 'draft' %}active{% endif %}">Draft</a>
+    <a href="?status=submitted" class="filter-tab {% if status_filter == 'submitted' %}active{% endif %}">Submitted</a>
+    <a href="?status=in_review" class="filter-tab {% if status_filter == 'in_review' %}active{% endif %}">In Review</a>
+    <a href="?status=completed" class="filter-tab {% if status_filter == 'completed' %}active{% endif %}">Completed</a>
+  </div>
 </div>
 
 <div class="card-minimal">
@@ -52,13 +54,15 @@
               </span>
             </td>
             <td class="text-end">
-              <a href="{% url 'approvals:caf_detail' caf.pk %}" class="btn btn-sm btn-outline-secondary">Track</a>
-              {% if caf.applicant == user and caf.status in 'draft,submitted' %}
-                <a href="{% url 'approvals:caf_edit' caf.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
-              {% endif %}
-              {% if caf.applicant == user and not caf.is_paid %}
-                <a href="{% url 'approvals:caf_delete' caf.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
-              {% endif %}
+              <div class="table-actions">
+                <a href="{% url 'approvals:caf_detail' caf.pk %}" class="btn-act btn-act-dark">Track</a>
+                {% if caf.applicant == user and caf.status in 'draft,submitted' %}
+                  <a href="{% url 'approvals:caf_edit' caf.pk %}" class="btn-act btn-act-ghost">Edit</a>
+                {% endif %}
+                {% if caf.applicant == user and not caf.is_paid %}
+                  <a href="{% url 'approvals:caf_delete' caf.pk %}" class="btn-act btn-act-danger">Delete</a>
+                {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}
